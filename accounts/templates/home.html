@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container">
+    <h2>Transporte Coletivo Gratuito do Município de Santa Isabel</h2>          
+    <p>Bem-vindo ao Rota Livre, o aplicativo que ajuda você a encontrar rotas acessíveis e livres de obstáculos em sua cidade. Com o Rota Livre, você pode planejar suas viagens com confiança, sabendo que terá acesso a informações sobre acessibilidade e rotas seguras.</p>
+    <p>Para começar, faça login ou registre-se para criar uma conta. Com sua conta, você poderá salvar suas rotas favoritas, compartilhar informações sobre acessibilidade e contribuir para uma comunidade mais inclusiva.</p>
+    <p>Se você ainda não tem uma conta, clique no botão "Registrar" para criar uma. Se já possui uma conta, clique em "Entrar"         
+para acessar sua conta e começar a explorar o Rota Livre.</p>
+    <a href="{% url 'register' %}" class="btn btn-primary">Registrar</a>
+    <a href="{% url 'login' %}" class="btn btn-secondary">Entrar</a>
+    <a href="{% url 'logout' %}" class="btn btn-danger">Sair</a>
+</div>
+{% endblock %}  
