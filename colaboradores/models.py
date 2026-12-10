@@ -17,4 +17,4 @@ class Colaborador(models.Model):
         verbose_name_plural = "Colaboradores"
 
     def __str__(self):
-        return self.nome
+        return f"{self.nome} ({self.empresa.razao_social})"

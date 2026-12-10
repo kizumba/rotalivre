@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "tax_rates",
     "empresas",
     "colaboradores",
+    "depositos",
 ]
 
 MIDDLEWARE = [
