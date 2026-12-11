@@ -5,6 +5,21 @@ from colaboradores.models import Colaborador
 
 
 class Deposito(models.Model):
+
+    class MesChoices(models.TextChoices):
+        JANEIRO = 'Janeiro', 'Janeiro'
+        FEVEREIRO = 'Fevereiro', 'Fevereiro'
+        MARCO = 'Março', 'Março'
+        ABRIL = 'Abril', 'Abril'
+        MAIO = 'Maio', 'Maio'
+        JUNHO = 'Junho', 'Junho'
+        JULHO = 'Julho', 'Julho'
+        AGOSTO = 'Agosto', 'Agosto'
+        SETEMBRO = 'Setembro', 'Setembro'
+        OUTUBRO = 'Outubro', 'Outubro'
+        NOVEMBRO = 'Novembro', 'Novembro'
+        DEZEMBRO = 'Dezembro', 'Dezembro'
+
     empresa = models.ForeignKey(
         Empresa, on_delete=models.CASCADE, related_name="depositos")
     municipality = models.ForeignKey(
@@ -20,8 +35,8 @@ class Deposito(models.Model):
     valor_total = models.DecimalField(
         max_digits=10, decimal_places=2, default=0, editable=False)
     data_pagamento = models.DateTimeField(auto_now_add=True)
-    mes_referencia = models.CharField(max_length=10)  # Format: YYYY-MM
-    ano_referencia = models.CharField(max_length=4)  # Format: YYYY
+    mes_referencia = models.CharField(max_length=10, choices=MesChoices.choices)  
+    ano_referencia = models.CharField(max_length=4)  
     imagem_comprovante = models.ImageField(
         upload_to="depositos/comprovantes/", null=True, blank=True)
 
@@ -39,7 +54,7 @@ class Deposito(models.Model):
     class Meta:
         verbose_name = "Depósito"
         verbose_name_plural = "Depósitos"
-        ordering = ["-data_pagamento"]  # Order by payment date descending
+        ordering = ["-data_pagamento"]  
 
     def __str__(self):
         return f"{self.empresa.razao_social} - {self.mes_referencia}/{self.ano_referencia}"
@@ -54,7 +69,7 @@ class DepositoColaborador(models.Model):
     class Meta:
         verbose_name = "Depósito Colaborador"
         verbose_name_plural = "Depósitos Colaboradores"
-        unique_together = ('deposito', 'colaborador')  # Ensure unique pairs
+        unique_together = ('deposito', 'colaborador')  
 
     def save(self, *args, **kwargs):
         if not self.valor_pago and self.colaborador_id:

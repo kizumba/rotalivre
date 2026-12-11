@@ -5,9 +5,9 @@ from colaboradores.models import Colaborador
 
 class ColaboradorInline(admin.TabularInline):
     model = Colaborador
-    extra = 1  # Number of extra forms to display   
-    fields = ("nome", "cpf", "email", "telefone", "ativo_rota_livre", "aliquota")  # Fields to display in the inline form
-    show_change_link = True  # Show a link to edit the related Colaborador object
+    extra = 1  
+    fields = ("nome", "cpf", "email", "telefone", "ativo_rota_livre", "aliquota")  
+    show_change_link = True  
 
     @admin.display(description="Alíquota")
     def get_aliquota_tax(self, obj):
@@ -20,4 +20,10 @@ class EmpresaAdmin(admin.ModelAdmin):
     list_display = ("razao_social", "cnpj", "email", "telefone", "ativa")
     list_filter = ("ativa",)
     search_fields = ("razao_social", "cnpj", "email")   
-    inlines = [ColaboradorInline]  # Add the Colaborador inline to the Empresa admin
+    inlines = [ColaboradorInline]  
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        if request.user.is_superuser:
+            return qs
+        return qs.filter(user=request.user)  

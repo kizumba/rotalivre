@@ -25,7 +25,7 @@ def login_view(request):
             user = authenticate(request, username=username, password=password)
             if user is not None:
                 login(request, user)
-                return redirect("home")  # Redirect to a success page.
+                return redirect("home") 
     else:
         form = AuthenticationForm()
     return render(request, "login.html", {"form": form})
