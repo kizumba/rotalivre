@@ -7,6 +7,7 @@ from django.conf.urls.static import static
 from accounts import views as accounts_views
 
 urlpatterns = [
+    # path('grappelli/', include('grappelli.urls')),
     path("admin/", admin.site.urls),
     path("accounts/", include("accounts.urls")),
     path("", accounts_views.home_view, name="home"),

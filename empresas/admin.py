@@ -20,6 +20,7 @@ class EmpresaAdmin(admin.ModelAdmin):
     list_display = ("razao_social", "cnpj", "email", "telefone", "ativa")
     list_filter = ("ativa",)
     search_fields = ("razao_social", "cnpj", "email")   
+    readonly_fields = ("user",)
     inlines = [ColaboradorInline]  
 
     def get_queryset(self, request):
