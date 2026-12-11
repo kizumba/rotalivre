@@ -34,7 +34,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
 
     # "grappelli",
-    "jazzmin",
+    # "jazzmin",
 
     "django.contrib.admin",
     "django.contrib.auth",

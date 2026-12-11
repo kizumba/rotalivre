@@ -20,6 +20,8 @@ class EmpresaAdmin(admin.ModelAdmin):
     list_display = ("razao_social", "cnpj", "email", "telefone", "ativa")
     list_filter = ("ativa",)
     search_fields = ("razao_social", "cnpj", "email")   
+    # Esse campos precisa ser desativado via código
+    # Criar formulário de cadastro da empresa
     readonly_fields = ("user",)
     inlines = [ColaboradorInline]  
 
