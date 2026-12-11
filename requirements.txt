@@ -1,5 +1,7 @@
 asgiref==3.11.1
-django==4.2.30
+Django==6.1.4
+django-jazzmin==4.1.1
 pillow==11.3.0
 sqlparse==0.5.5
-typing-extensions==4.16.0
+typing_extensions==4.16.0
+tzdata==2026.6
