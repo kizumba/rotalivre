@@ -9,6 +9,9 @@ def register_view(request):
     if request.method == "POST":
         form = UserCreationForm(request.POST)
         if form.is_valid():
+            # user = form.save(commit=False)
+            # user.is_staff = True   
+            # user.save()
             form.save()
             return redirect("login")
     else:
